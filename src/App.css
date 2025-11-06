@@ -1,38 +1,166 @@
 .App {
-  text-align: center;
+  padding: 20px;
+  padding-top: 90px;
+
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.nav-menu {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #962205;
+  background: #f3f2f0;
+  margin-bottom: 25px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.my-basket {
+  width: 50%;
+  border: 1px solid red;
+  text-align: right;
+  position: relative;
+  left: 49%;
+  background-color: bisque;
+  padding: 6px;
+}
+
+.product {
+  border: 1px solid #5d5454;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 10px;
+  width: 159px;
+  min-height: 120px;
+  background: #fae4d74d;
+}
+
+.nav-menu h1 {
+  padding-left: 40px;
+  color: #962205;
+}
+
+.btn-basket {
+  border: none;
+  padding: 0;
+  margin: 0;
+  max-width: 60px;
+  height: 60px;
+  margin-right: 27px;
+  position: relative;
+  top: 5px;
+  cursor: pointer;
+
+  img {
+    max-width: 65px;
+    border: none;
+  }
+
+  span {
+    position: absolute;
+    top: 12px;
+    font-size: 10px;
+    right: -7px;
+    color: #962205;
+    font-weight: 600;
+    border-radius: 51px;
+    padding: 1px 4px;
+    border: 1px solid #962205;
+    background: white;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.btn-pr {
+  padding: 10px 12px;
+  background-color: #b67b17;
+  color: white;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-pr:hover {
+  background-color: #962205;
+  transform: scale(1.05);
+}
+
+.basket-wrapper {
+  position: absolute;
+  background-color: #962205;
+  padding: 20px;
+  right: 20px;
+  top: 80px;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.top-basket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  button {
+    height: 20px;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+    color: white;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+  }
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.basket-list {
+  list-style-type: none;
+  padding: 0;
+  max-height: 300px;
+  height: auto;
+  overflow-y: scroll;
+
+  li {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    padding-right: 20px;
   }
-  to {
-    transform: rotate(360deg);
+
+  button {
+    cursor: pointer;
   }
+}
+
+.basket-total {
+  display: flex;
+  justify-content: space-between;
+  background: #f3f2f0;
+  color: #962205;
+  padding: 20px;
+}
+
+
+.basket-wrapper {
+  position: fixed;
+  background-color: #962205;
+  padding: 20px;
+  right: 20px;
+  top: 80px;
+  color: white;
+  width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 2000;
 }

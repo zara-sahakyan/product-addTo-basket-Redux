@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+/** @format */
+import "./App.css";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import ProductsPage from "./components/ProductsPage/ProductsPage";
+import BasketPage from "./components/BasketPage/BasketPage";
+import Navigation from "./components/Navigation/Navigation";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+	const dispatch = useDispatch();
+	useEffect(() => {
+		fetch("https://dummyjson.com/products")
+			.then((res) => res.json())
+			.then((data) =>
+				dispatch({ type: "SET_PRODUCTS", payload: data.products })
+			);
+	}, [dispatch]);
+
+	return (
+		<div className="App">
+			<Navigation />
+			<ProductsPage />
+			<BasketPage />
+		</div>
+	);
 }
 
 export default App;

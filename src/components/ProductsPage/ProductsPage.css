@@ -1,0 +1,11 @@
+.product-wrapper {
+    display: flex;
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 12px;
+
+    img {
+        max-width: 60px;
+    }
+}
